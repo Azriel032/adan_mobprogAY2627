@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-
 import '../widgets/newsfeed_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
@@ -10,7 +9,8 @@ class NewsFeedScreen extends StatelessWidget {
       'Richmond Adan', 
       'Wazzup, Geng!', 
       20, 
-      'November 23'
+      'November 23',
+      profileImage: 'assets/assets/images/pfp1.jpg',
       ),
     _PostData(
       'National University',
@@ -19,12 +19,14 @@ class NewsFeedScreen extends StatelessWidget {
       'December 2',
       hasImage: true,
       image: 'assets/assets/images/NUCCITLogo_Black.png',
+      profileImage: 'assets/assets/images/pfp2.jpg',
     ),
     _PostData(
       'EJ Rosales', 
       'Kamusta, Mga Ropa!', 
       100, 
-      'October 11'
+      'October 11',
+      profileImage: 'assets/assets/images/pfp1.jpg',
       ),
     _PostData(
       'Christian Gal',
@@ -33,12 +35,14 @@ class NewsFeedScreen extends StatelessWidget {
       'December 2',
       hasImage: true,
       image: 'assets/assets/images/NUCCITLogo_White.png',
+      profileImage: 'assets/assets/images/pfp2.jpg',
     ),
     _PostData(
       'Rob Cunanan',
       'GTA 6 chapter 1 done',
       18,
       'December 4',
+      profileImage: 'assets/assets/images/pfp1.jpg',
     ),
     _PostData(
       'Milan Liwanag',
@@ -47,18 +51,21 @@ class NewsFeedScreen extends StatelessWidget {
       'December 5',
       hasImage: true,
       image: 'assets/assets/images/owl.jpg',
+      profileImage: 'assets/assets/images/pfp2.jpg',
     ),
     _PostData(
       'EJ Rosales',
       'Sino G mag kape',
       27,
       'December 7',
+      profileImage: 'assets/assets/images/pfp1.jpg',
     ),
     _PostData(
       'Christian Gal',
       'Sharing a few notes from today’s class.',
       13,
       'December 8',
+      profileImage: 'assets/assets/images/pfp2.jpg',
     ),
     _PostData(
       'Rob Cunanan',
@@ -67,12 +74,14 @@ class NewsFeedScreen extends StatelessWidget {
       'December 10',
       hasImage: true,
       image: 'assets/assets/images/owl.jpg',
+      profileImage: 'assets/assets/images/pfp1.jpg',
     ),
     _PostData(
       'CCIT Community',
       'What are you looking forward to this month?',
       64,
       'December 12',
+      profileImage: 'assets/assets/images/NUCCITLogo_Black.png',
     ),
   ];
 
@@ -88,7 +97,7 @@ class NewsFeedScreen extends StatelessWidget {
             date: post.date,
             hasImage: post.hasImage,
             assetImage: post.image,
-            profileAssetImage: 'assets/assets/images/owl.jpg',
+            profileAssetImage: post.profileImage,
           ),
       ],
     );
@@ -103,6 +112,7 @@ class _PostData {
     this.date, {
     this.hasImage = false,
     this.image,
+    this.profileImage,
   });
 
   final String author;
@@ -111,4 +121,5 @@ class _PostData {
   final String date;
   final bool hasImage;
   final String? image;
+  final String? profileImage;
 }

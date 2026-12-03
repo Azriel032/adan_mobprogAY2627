@@ -36,6 +36,9 @@ class NewsFeedCard extends StatefulWidget {
 class _NewsFeedCardState extends State<NewsFeedCard> {
   late int likes;
   bool isLiked = false;
+  bool showComments = false;
+  final TextEditingController commentController = TextEditingController();
+  final List<String> comments = [];
 
   @override
   void initState() {
@@ -48,6 +51,22 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
     setState(() {
       isLiked = !isLiked;
       likes += isLiked ? 1 : -1;
+    });
+  }
+
+  @override
+  void dispose() {
+    commentController.dispose();
+    super.dispose();
+  }
+
+  void addComment(String value) {
+    final comment = value.trim();
+    if (comment.isEmpty) return;
+    setState(() {
+      comments.add(comment);
+      showComments = true;
+      commentController.clear();
     });
   }
 
@@ -201,12 +220,11 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
 
             const Divider(),
 
-            // LIKE, COMMENT AND SHARE BUTTONS
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
 
-                // LIKE BUTTON - FUNCTIONAL
+                // LIKE BUTTON
                 TextButton.icon(
                   onPressed: toggleLike,
 
@@ -229,7 +247,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                   ),
                 ),
 
-                // COMMENT BUTTON - CLICKABLE ONLY
+                // COMMENT BUTTON
                 TextButton.icon(
                   onPressed: () {},
 
@@ -246,7 +264,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                   ),
                 ),
 
-                // SHARE BUTTON - CLICKABLE ONLY
+                // SHARE BUTTON
                 TextButton.icon(
                   onPressed: () {},
 
@@ -264,6 +282,74 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 ),
               ],
             ),
+
+            // COMMENTS FUNCTIONALITY
+            Row(
+              children: [
+                Icon(Icons.person, color: Colors.black87, size: 20.sp),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.fromLTRB(10.w, 0, 0, 0),
+                    alignment: Alignment.centerLeft,
+                    height: 25.h,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.all(Radius.circular(10.r)),
+                    ),
+                    child: TextField(
+                      controller: commentController,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: addComment,
+                      decoration: InputDecoration(
+                        hintText: 'Write a comment...',
+                        hintStyle: TextStyle(
+                          fontSize: 11.sp,
+                          color: Colors.grey,
+                        ),
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => setState(() => showComments = !showComments),
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: 4.w),
+                  minimumSize: Size(0, 30.h),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  showComments ? 'Hide comments' : 'View comments',
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+            if (showComments)
+              for (final comment in comments)
+                Padding(
+                  padding: EdgeInsets.only(left: 8.w, bottom: 6.h),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.person, size: 18.sp, color: Colors.grey),
+                      SizedBox(width: 6.w),
+                      Expanded(
+                        child: Text(comment, style: TextStyle(fontSize: 12.sp)),
+                      ),
+                    ],
+                  ),
+                ),
           ],
         ),
       ),

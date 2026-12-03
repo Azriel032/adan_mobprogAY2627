@@ -17,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final PageController _pageController = PageController();
   final List<String> _titles = const [
-    'Adan Facebook',
+    'FantaBook',
     'Notifications',
     'Profile',
   ];
