@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -16,7 +16,7 @@ class NewsFeedCard extends StatefulWidget {
   final String? assetImage;
   final String? profileAssetImage;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -30,10 +30,10 @@ class NewsFeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   late int likes;
   bool isLiked = false;
   bool showComments = false;
@@ -92,18 +92,18 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                   backgroundColor: Colors.grey.shade300,
 
                   backgroundImage:
-                      widget.profileAssetImage != null
+                      widget.profileAssetImage?.trim().isNotEmpty == true
                           ? AssetImage(
                               widget.profileAssetImage!,
                             )
-                          : widget.profileImageUrl != null
+                          : widget.profileImageUrl?.trim().isNotEmpty == true
                               ? NetworkImage(
                                   widget.profileImageUrl!,
                                 )
                               : null,
 
-                  child: widget.profileAssetImage == null &&
-                          widget.profileImageUrl == null
+                  child: widget.profileAssetImage?.trim().isNotEmpty != true &&
+                          widget.profileImageUrl?.trim().isNotEmpty != true
                       ? const Icon(
                           Icons.person,
                           color: Colors.black,
@@ -163,14 +163,16 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
             ),
 
             // POST IMAGE
-            if (widget.hasImage) ...[
+            if (widget.hasImage ||
+                widget.assetImage?.trim().isNotEmpty == true ||
+                widget.imageUrl?.trim().isNotEmpty == true) ...[
               SizedBox(height: 10.h),
 
               SizedBox(
                 width: double.infinity,
                 height: 250.h,
 
-                child: widget.assetImage != null
+                child: widget.assetImage?.trim().isNotEmpty == true
                     ? Image.asset(
                         widget.assetImage!,
                         fit: BoxFit.cover,
@@ -184,7 +186,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                           );
                         },
                       )
-                    : widget.imageUrl != null
+                    : widget.imageUrl?.trim().isNotEmpty == true
                         ? Image.network(
                             widget.imageUrl!,
                             fit: BoxFit.cover,

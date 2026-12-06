@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -117,7 +117,7 @@ class NotificationScreen extends StatelessWidget {
         itemCount: _notifications.length,
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item.name,
             post: item.post,
             description: item.description,

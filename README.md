@@ -2,8 +2,8 @@
 ### INF247
 ### 2024-1006807
 
-Lab Activity 2: List Widgets Discussion
+Lab Activity 3: Layout Widgets
 
-In this Activity, I used the list feature on the feed and notification for post data creating multiple post cards. It consists of the author, content, like count, date, and the optional image on the post while the notification also acts the same showing what the users did on a post. Both of them are also scrollable to view every post and notifications. This makes the posts and notification section consistent and display clearer layouts.
+So in this Laboratory Activity, I integrated the reusable widgets into the profile screen by importing PostCard, CustomInfo, and CustomButton as well as placing them into the Posts and About Tabs. Furthermore, the profile screen reuses post content from the home_screen and profile posts section to display the users posted content, while the custom_info presents the profile details. For the custom button it ensures that the follow and message buttons stays in play within the layout.
 
-For further enhancements, I've added the Home, Notifications, and Profile navigation items, I also change the app name from Facebook to Adan Facebook, and using the color palette in the constants.dart. I experienced a barrier when keeping repeated feed and notification layouts to stay organized while displaying different content. With the use of list data, it made it easier to keep the contents stay in place.
+The challenging part is when I put the sample code some of its widget names and parameters doesn't match my project which then I needed to change for it to connect and work. I also partially used separate asset and network image fields to apply the fallback when a value is empty. Finally, with all the additions made it easier for the layout of the app to be maintained and stays consistent.
